@@ -5,7 +5,6 @@
 # minimum-gain filter, and a transposition table on uncovered masks.
 import os, sys, math
 sys.setrecursionlimit(10000)
-NODES = [0]
 
 def solve_one(U, masks):
     full0 = (1 << U) - 1
@@ -150,8 +149,7 @@ def solve_one(U, masks):
     M = masks; ES = elem_sets
     t10, t11, t12, t13, t14 = t1
     t20, t21, t22, t23, t24 = t2
-    def dfs(unc, rem, s1, s2):
-        NODES[0] += 1
+    def dfs(unc, rem, s1, s2, co=co, maxsz=maxsz, seen=seen):
         if unc == 0:
             return True
         if rem == 0 or s1 > rem + 1e-9 or s2 > rem + 1e-9:
@@ -223,8 +221,6 @@ def main():
             f.write(text)
     else:
         sys.stdout.write(text)
-    if os.environ.get('NODES'):
-        print('nodes', NODES[0], file=sys.stderr)
 
 if __name__ == '__main__':
     main()
